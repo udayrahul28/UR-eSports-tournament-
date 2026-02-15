@@ -1,0 +1,173 @@
+
+Agent
+Skip to content
+The Architecture
+To make this work, you need three main components:
+Head line [warriores eSports]
+Tittle [UR eSports tournament]
+User App: Where players register, join matches, and see results.
+Admin right to change anything from the if he want only admin
+Database (Firebase): To store user profiles, coin balances, and match details.
+
+Admin App/Panel: Where you create the "Free Fire" or "BGMI" matches and update winners.
+
+Basic UI Code (Flutter)
+Here is a simplified version of the "Upcoming Matches" list shown in your screenshots.
+Dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(TournamentApp());
+
+class TournamentApp extends StatelessWidget {
+@override
+Widget build(BuildContext context) {
+return MaterialApp(
+theme: ThemeData.dark(),
+home: HomeScreen(),
+);
+}
+}
+
+class HomeScreen extends StatelessWidget {
+@override
+Widget build(BuildContext context) {
+return Scaffold(
+appBar: AppBar(title: Text("UR eSports Clone")),
+body: ListView(
+padding: EdgeInsets.all(10),
+children: [
+MatchCard(
+title: "FREE FIRE MAX I #172603",
+time: "15/02/2026 at 04:00 PM",
+prize: "1100",
+entryFee: "15",
+spotsLeft: "23",
+),
+],
+),
+);
+}
+}
+As like this but there are many prizes and entry fee with different fees
+class MatchCard extends StatelessWidget {
+final String title, time, prize, entryFee, spotsLeft;
+
+MatchCard({required this.title, required this.time, required this.prize, required this.entryFee, required this.spotsLeft});
+
+@override
+Widget build(BuildContext context) {
+return Card(
+shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+child: Column(
+children: [
+Image.network('https://via.placeholder.com/400x150'), // Replace with game banner
+ListTile(
+title: Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
+subtitle: Text("Time: $time"),
+),
+Row(
+mainAxisAlignment: MainAxisAlignment.spaceAround,
+children: [
+Text("Prize: 🪙$prize"),
+Text("Entry: 🪙$entryFee"),
+ElevatedButton(onPressed: () {}, child: Text("JOIN"))
+],
+),
+SizedBox(height: 10),
+LinearProgressIndicator(value: 0.5), // Visual for spots left
+Padding(
+padding: const EdgeInsets.all(8.0),
+child: Text("Only $spotsLeft spots left"),
+),
+],
+),
+);
+}
+}
+
+Key Features You Need to Code
+To make the app functional like the screenshots, you will need to implement:
+Feature Tech Recommendation
+Authentication Firebase Auth (Google & Phone Login)
+Wallet System Razorpay or Paytm SDK for adding coins
+Real-time Data Cloud Firestore (to update "spots left" instantly)
+Match Rules A detail screen showing "M79 Launcher Ban", etc.
+Image Hosting Firebase Storage (for game banners)
+
+Next Steps for You
+Building this from scratch is a big task. I recommend breaking it down:
+Set up Flutter: Install Flutter on your PC.
+
+UI Design: Replicate the orange and black theme using ThemeData.
+
+Database Connection: Link it to Firebase so your "Join" button actually works and deducts coins.
+
+Would you like me to focus on the code for the Wallet system or the Database structure for the matches?
+
+The user wants to build an eSports tournament app called "Warriors eSports" with the title "UR eSports Tournament". Let me understand the key features:
+
+User app where players register, join matches, and see results
+Admin panel to create matches (Free Fire, BGMI) and update winners
+Wallet/coin system
+Match listings with different prizes and entry fees
+Orange and black theme
+Since this is an Expo React Native app (not Flutter as referenced), I'll build it with React Native. I'll use AsyncStorage for local persistence as instructed.
+
+Let me plan the features:
+
+Core features:
+
+Match listing with different games (Free Fire, BGMI), prizes, entry fees
+
+Match detail screens showing rules and requirements
+
+Wallet system tracking coin balance and deductions when joining
+
+Admin interface for creating, editing, and deleting matches plus marking winners
+
+User registration and profile management
+
+Orange and black Warriors eSports branding throughout
+
+Let me start building the structure.
+
+Here's what I'll build for your Warriors eSports Tournament app:
+
+Home Screen - Browse upcoming matches for Free Fire & BGMI with live spots counter, prizes, and entry fees
+Match Details - Full match info with rules, map details, banned items, and join functionality
+Wallet System - Coin balance, add coins, and transaction history
+Join Matches - Players can join with coins, spots update in real-time
+Admin Panel - Create/edit/delete matches, update winners, manage match settings
+User Profile - Player registration with game IDs and stats
+Results Screen - View past match results and winners
+Orange & Black Theme - Bold eSports-inspired dark UI with the Warriors branding
+Let me get started!
+
+Loaded mobile-ui skill
+Loaded mobile-ui skill
+Loaded mobile-ui skill
+Dependencies
+Now let me generate the app icon and set up everything in parallel:
+
+Now let me build the root layout, tab layout, and all the screens:
+
+Now let me build all the screens in parallel:
+
+Now let me create the match detail screen and admin screens:
+
+Now let me restart both workflows to test:
+
+Both workflows are running. Let me check if the app loads correctly:
+
+The fonts didn't install properly. Let me check and reinstall:
+
+Rajdhani is missing. It installed inter and orbitron but not rajdhani. Let me reinstall:
+
+No bundle errors now. Let me wait a bit more and check the web output:
+
+Checked logs
+No errors showing. Let me try to see the app:
+
+Your Warriors eSports Tournament app is ready! You can browse upcoming matches, view details, manage your coin wallet, check results, and use the admin panel. First create an account in the Profile tab, then enable Admin Mode to manage matches. How does it look?
+
+Change @expo-google-fronts/rajdhani into @expo-google-fronts/udayrahul
